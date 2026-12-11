@@ -7,7 +7,7 @@ $csrf = csrf_token_acceso();
 // Módulos. Ajuste las rutas si su estructura es distinta.
 $modulos = array(
     array('Alumnos', 'Cuentas de alumnos', '../modulo_cuentas_alumnos/index.php', 'btn-primary'),
-    array('Docentes', 'Cuentas de docentes', '../modulo_cuentas/index.php', 'btn-primary'),
+    array('Docentes', 'Cuentas de docentes', '../modulo_cuentas_docentes/index.php', 'btn-primary'),
     array('Parciales', 'Configuración y parciales extra', '../modulo_parciales/index.php', 'btn-primary'),
     array('Cargas', 'Gestión de cargas y grupos', '../modulo_gestion_grupos/index.php', 'btn-primary'),
     array('Reporte de seguimiento', 'Acreditación por materia', '../reporte_seguimiento/reporteSeguimiento.php', 'btn-primary'),
