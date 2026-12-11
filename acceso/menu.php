@@ -3,12 +3,11 @@ require_once __DIR__ . '/../ini/params.php'; // protegido: requiere sesión
 
 $usuario = usuario_actual();
 $csrf = csrf_token_acceso();
-$sistemas = json_decode(DB_PERMITIDAS, true);
 
 // Módulos. Ajuste las rutas si su estructura es distinta.
 $modulos = array(
     array('Alumnos', 'Cuentas de alumnos', '../modulo_cuentas_alumnos/index.php', 'btn-primary'),
-    array('Docentes', 'Cuentas de docentes', '../modulo_cuentas_docentes/index.php', 'btn-primary'),
+    array('Docentes', 'Cuentas de docentes', '../modulo_cuentas/index.php', 'btn-primary'),
     array('Parciales', 'Configuración y parciales extra', '../modulo_parciales/index.php', 'btn-primary'),
     array('Cargas', 'Gestión de cargas y grupos', '../modulo_gestion_grupos/index.php', 'btn-primary'),
     array('Reporte de seguimiento', 'Acreditación por materia', '../reporte_seguimiento/reporteSeguimiento.php', 'btn-primary'),
@@ -41,22 +40,6 @@ function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 <main class="container py-4">
     <div id="alertas"></div>
 
-    <div class="card mb-4">
-        <div class="card-body">
-            <h5 class="card-title">Cambiar sistema</h5>
-            <p class="text-muted mb-2">Sistema activo: <span class="badge badge-info" id="sistemaActivo"><?php echo e(DB_NAME); ?></span></p>
-            <form class="form-inline" id="formSistema">
-                <label class="sr-only" for="selSistema">Sistema</label>
-                <select class="form-control mr-2 mb-2 mb-sm-0" id="selSistema" name="db">
-                    <?php foreach ($sistemas as $s): ?>
-                        <option value="<?php echo e($s); ?>" <?php echo $s === DB_NAME ? 'selected' : ''; ?>><?php echo e($s); ?></option>
-                    <?php endforeach; ?>
-                </select>
-                <button type="submit" class="btn btn-secondary" id="btnSistema">Aplicar</button>
-            </form>
-        </div>
-    </div>
-
     <div class="row">
         <?php foreach ($modulos as $m): ?>
             <div class="col-md-6 col-lg-4 mb-3">
@@ -87,21 +70,6 @@ $(function () {
 
     $(document).ajaxError(function (ev, xhr) {
         if (xhr.status === 401) { window.location.href = 'index.php'; }
-    });
-
-    $('#formSistema').on('submit', function (e) {
-        e.preventDefault();
-        var $b = $('#btnSistema').prop('disabled', true);
-        $.ajax({
-            url: 'api_sistema.php', method: 'POST', dataType: 'json',
-            data: $(this).serialize(), headers: {'X-CSRF-Token': csrf}
-        }).done(function (r) {
-            $('#sistemaActivo').text(r.data.db);
-            alerta('success', r.message);
-        }).fail(function (xhr) {
-            var r = xhr.responseJSON;
-            alerta('danger', r && r.message ? r.message : 'No fue posible cambiar el sistema.');
-        }).always(function () { $b.prop('disabled', false); });
     });
 
     $('#btnSalir').on('click', function () {

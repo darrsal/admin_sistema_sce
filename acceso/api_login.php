@@ -19,7 +19,7 @@ try {
         responder_json_acceso(false, 'Ingrese el alias y la contraseña.', array(), 400);
     }
 
-    $pdo = conexion_pdo(DB_AUTH);
+    $pdo = conexion_pdo(DB_NAME);
 
     $stmt = $pdo->prepare(
         'SELECT id, nombre_completo, alias, contrasena, intentos,
@@ -65,9 +65,6 @@ try {
         'alias' => $u['alias']
     );
     $_SESSION['ultimo_acceso'] = time();
-    if (!isset($_SESSION['db_name'])) {
-        $_SESSION['db_name'] = DB_DEFAULT;
-    }
 
     responder_json_acceso(true, 'Acceso concedido.', array('redirect' => 'menu.php'));
 } catch (PDOException $e) {
